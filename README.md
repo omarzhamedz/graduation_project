@@ -1,4 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Patient Blockchain System (MedChain)
+
+This is a Next.js app that uses Supabase (PostgREST) for data storage.
+
+### Fixing `ERR_NAME_NOT_RESOLVED` (old Supabase project)
+
+If you see `net::ERR_NAME_NOT_RESOLVED` for a URL like `https://<ref>.supabase.co/rest/v1/...`, the Supabase hostname does not exist anymore (wrong project URL, or the old project was deleted).
+
+To make the project run again:
+
+1. Create a **new Supabase project**.
+2. Supabase Dashboard → **SQL Editor** → run the schema in [supabase/schema.sql](supabase/schema.sql).
+3. Supabase Dashboard → **Settings → API** → copy:
+   - **Project URL** → set `NEXT_PUBLIC_SUPABASE_URL` in `.env.local`
+   - **anon public key** → set `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`
+4. Restart the dev server.
+
+Quick check on Windows: `nslookup <ref>.supabase.co` should resolve (not NXDOMAIN).
+
+## Getting Started
 
 ## Getting Started
 
